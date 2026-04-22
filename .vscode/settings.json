@@ -1,0 +1,111 @@
+{
+  // ── Java runtime ─────────────────────────────────────────────────────────────
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "default": true
+    }
+  ],
+
+  // ── Lombok — must be enabled so @Getter/@Builder annotations resolve ─────────
+  "java.jdt.ls.lombokSupport.enabled": true,
+
+  // ── Null analysis — catches potential NPEs at edit time ──────────────────────
+  "java.compile.nullAnalysis.mode": "automatic",
+
+  // ── Inlay hints — shows inferred types and param names inline ────────────────
+  "java.inlayHints.parameterNames.enabled": "literals",
+
+  // ── Test config — use JUnit 5 (Jupiter) runner ───────────────────────────────
+  "java.test.defaultConfig": "junit5",
+
+  // ── Maven ─────────────────────────────────────────────────────────────────────
+  "maven.executable.preferMavenWrapper": true,   // Always use ./mvnw over system mvn
+  "maven.terminal.useJavaHome": true,
+
+  // ── Spring Boot ───────────────────────────────────────────────────────────────
+  "spring-boot.ls.checkJVM": true,               // Warn if wrong JVM version
+
+  // ── Editor ────────────────────────────────────────────────────────────────────
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],                        // Line length guide (matches Checkstyle)
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.suggestSelection": "first",
+  "editor.bracketPairColorization.enabled": true,
+
+  // ── File associations ─────────────────────────────────────────────────────────
+  "files.associations": {
+    "*.yml": "yaml",
+    "application*.yml": "yaml",
+    "application*.properties": "properties",
+    "*.http": "http"                             // REST Client files
+  },
+
+  // ── YAML (application.yml, docker-compose, CI workflows) ─────────────────────
+  "yaml.schemas": {
+    "https://json.schemastore.org/github-workflow.json": ".github/workflows/*.yml",
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.yml"
+  },
+  "yaml.format.enable": true,
+  "yaml.validate": true,
+
+  // ── XML (pom.xml) ─────────────────────────────────────────────────────────────
+  "xml.format.enabled": true,
+  "xml.validation.enabled": true,
+
+  // ── SQLTools — pre-configured connection to local dev database ────────────────
+  "sqltools.connections": [
+    {
+      "name": "Fintrack Dev DB",
+      "driver": "PostgreSQL",
+      "server": "localhost",
+      "port": 5432,
+      "database": "expense_tracker",
+      "username": "postgres",
+      "password": "postgres"
+    }
+  ],
+
+  // ── Docker ────────────────────────────────────────────────────────────────────
+  "docker.dockerPath": "docker",
+
+  // ── REST Client — base URL variable for .http test files ──────────────────────
+  "rest-client.environmentVariables": {
+    "local": {
+      "baseUrl": "http://localhost:8080",
+      "token": ""
+    },
+    "render": {
+      "baseUrl": "https://fintrack-api.onrender.com",
+      "token": ""
+    }
+  },
+
+  // ── Git ───────────────────────────────────────────────────────────────────────
+  "git.autofetch": true,
+  "gitlens.hovers.currentLine.over": "line",
+
+  // ── Spell checker — add domain terms so they don't show as errors ─────────────
+  "cSpell.words": [
+    "fintrack",
+    "flyway",
+    "mapstruct",
+    "lombok",
+    "jjwt",
+    "springdoc",
+    "hikari",
+    "debit",
+    "testcontainers",
+    "bigdecimal",
+    "pgcrypto"
+  ],
+
+  // ── File explorer — hide noise ────────────────────────────────────────────────
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/target": true,
+    "**/.mvn/wrapper/maven-wrapper.jar": false   // Keep visible — needed for CI
+  },
+  "containers.containerCommand": "docker"
+}

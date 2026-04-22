@@ -1,0 +1,133 @@
+{
+  "name": "Fintrack Expense Tracker",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.devcontainer.yml"],
+  "service": "app",
+  "workspaceFolder": "/workspaces/expense-tracker",
+  "shutdownAction": "stopCompose",
+
+  // All extensions installed automatically when the container starts
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Java core
+        "redhat.java",
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-maven",
+        "vscjava.vscode-java-test",
+
+        // Spring Boot
+        "vmware.vscode-spring-boot",
+        "vscjava.vscode-spring-boot-dashboard",
+        "vscjava.vscode-spring-initializr",
+
+        // Database
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+
+        // Docker
+        "ms-azuretools.vscode-docker",
+        "ms-vscode-remote.remote-containers",
+
+        // API testing
+        "humao.rest-client",
+
+        // Config file support
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+
+        // Git
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+
+        // Code quality
+        "SonarSource.sonarlint-vscode",
+        "streetsidesoftware.code-spell-checker",
+
+        // AI assistance
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        // Java 21 runtime
+        "java.configuration.runtimes": [
+          { "name": "JavaSE-21", "default": true }
+        ],
+
+        // Lombok annotation processor — critical for @Getter, @Builder etc.
+        "java.jdt.ls.lombokSupport.enabled": true,
+
+        // Code quality
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.inlayHints.parameterNames.enabled": "literals",
+
+        // Always use the Maven wrapper
+        "maven.executable.preferMavenWrapper": true,
+
+        // Editor
+        "editor.formatOnSave": true,
+        "editor.rulers": [120],
+        "editor.tabSize": 4,
+
+        // YAML schemas for docker-compose and GitHub Actions
+        "yaml.schemas": {
+          "https://json.schemastore.org/github-workflow.json": ".github/workflows/*.yml",
+          "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.yml"
+        },
+
+        // SQLTools pre-connected to the devcontainer PostgreSQL service
+        "sqltools.connections": [
+          {
+            "name": "Fintrack Dev DB",
+            "driver": "PostgreSQL",
+            "server": "postgres",
+            "port": 5432,
+            "database": "expense_tracker",
+            "username": "postgres",
+            "password": "postgres"
+          }
+        ],
+
+        // REST Client environments
+        "rest-client.environmentVariables": {
+          "local": {
+            "baseUrl": "http://localhost:8080",
+            "token": ""
+          },
+          "render": {
+            "baseUrl": "https://fintrack-api.onrender.com",
+            "token": ""
+          }
+        },
+
+        // Spell checker — project-specific terms
+        "cSpell.words": [
+          "fintrack", "flyway", "mapstruct", "lombok",
+          "jjwt", "springdoc", "hikari", "debit",
+          "testcontainers", "bigdecimal", "pgcrypto"
+        ]
+      }
+    }
+  },
+
+  // Environment variables injected into the container
+  "remoteEnv": {
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "JWT_SECRET": "dev-secret-change-in-production-must-be-256-bits"
+  },
+
+  // Runs once after the container is created
+  "postCreateCommand": "mvn dependency:resolve -q && echo '✅ All set. Run: mvn spring-boot:run'",
+
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "forwardPorts": [8080, 5432, 5050],
+  "portsAttributes": {
+    "8080": { "label": "Spring Boot API", "onAutoForward": "openBrowser" },
+    "5432": { "label": "PostgreSQL",      "onAutoForward": "silent" },
+    "5050": { "label": "pgAdmin",         "onAutoForward": "silent" }
+  }
+}

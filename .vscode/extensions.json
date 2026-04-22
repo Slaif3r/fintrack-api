@@ -1,0 +1,48 @@
+{
+  "recommendations": [
+    // ── Java core ──────────────────────────────────────────────────────────────
+    "redhat.java",                          // Java language support (LSP)
+    "vscjava.vscode-java-pack",             // Java extension pack (debugger, test runner)
+    "vscjava.vscode-maven",                 // Maven project explorer + lifecycle commands
+    "vscjava.vscode-java-test",             // Run JUnit tests inline
+
+    // ── Spring Boot ────────────────────────────────────────────────────────────
+    "vmware.vscode-spring-boot",            // Spring Boot language server (property hints, live beans)
+    "vscjava.vscode-spring-boot-dashboard", // Start/stop app, live endpoint explorer
+    "vscjava.vscode-spring-initializr",     // Generate new Spring Boot projects
+
+    // ── Lombok ─────────────────────────────────────────────────────────────────
+    // NOTE: Lombok annotations (@Getter, @Builder etc.) need the Java LSP to
+    // know about the annotation processor. The redhat.java extension handles
+    // this automatically when lombok.jar is on the classpath via pom.xml.
+    // No separate extension needed — but ensure this setting is active:
+    // "java.jdt.ls.lombokSupport.enabled": true  (set in settings.json below)
+
+    // ── Database ───────────────────────────────────────────────────────────────
+    "mtxr.sqltools",                        // SQL editor + query runner
+    "mtxr.sqltools-driver-pg",              // PostgreSQL driver for SQLTools
+
+    // ── Docker ─────────────────────────────────────────────────────────────────
+    "ms-azuretools.vscode-docker",          // Dockerfile syntax, container management
+    "ms-vscode-remote.remote-containers",   // Open project inside devcontainer
+
+    // ── API testing ────────────────────────────────────────────────────────────
+    "humao.rest-client",                    // Send HTTP requests from .http files in-editor
+
+    // ── Config file support ────────────────────────────────────────────────────
+    "redhat.vscode-yaml",                   // YAML validation + schema support (application.yml)
+    "redhat.vscode-xml",                    // XML support (pom.xml formatting + validation)
+
+    // ── Git ────────────────────────────────────────────────────────────────────
+    "eamodio.gitlens",                      // Git blame, history, branch explorer
+    "mhutchie.git-graph",                   // Visual git graph / branch view
+
+    // ── Code quality ───────────────────────────────────────────────────────────
+    "SonarSource.sonarlint-vscode",         // Real-time code smell + bug detection
+    "streetsidesoftware.code-spell-checker",// Catches typos in code and comments
+
+    // ── AI assistance ──────────────────────────────────────────────────────────
+    "GitHub.copilot",                       // AI code completion
+    "GitHub.copilot-chat"                   // Copilot chat sidebar
+  ]
+}

@@ -1,0 +1,16 @@
+# railway.toml — tells Railway how to build and run this service
+# Docs: https://docs.railway.app/reference/config-as-code
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = ""          # Dockerfile ENTRYPOINT handles this
+healthcheckPath = "/actuator/health"
+healthcheckTimeout = 60    # Spring Boot needs time to start + run Flyway
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+[[services]]
+name = "fintrack-api"
